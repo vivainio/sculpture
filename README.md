@@ -1,6 +1,6 @@
 # sculpture
 
-Ground military vehicle models, generated from Python with [Sculta](https://github.com/wrong-nebula/sculta).
+Military models, generated from Python with [Sculta](https://github.com/wrong-nebula/sculta).
 
 **Viewer:** https://vivainio.github.io/sculpture/
 
@@ -11,6 +11,7 @@ Ground military vehicle models, generated from Python with [Sculta](https://gith
 | `gen_himars.py` | HIMARS-style rocket launcher |
 | `gen_m777.py` | M777-style towed howitzer |
 | `gen_airdefence.py` | Stinger, Gepard, NASAMS, IRIS-T SLM and Patriot-style air defence |
+| `gen_naval.py` | Queen Elizabeth carrier, Arleigh Burke and Type 45 destroyers, Visby corvette and Type 212A submarine, plus a lineup |
 | `gen_missiles.py` | Tomahawk, Storm Shadow, JASSM, Taurus and NSM-style cruise missiles, plus a lineup |
 
 Every scene includes a 1.80 m figure (`human()` in `milkit.py`) for scale.

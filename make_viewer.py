@@ -25,6 +25,17 @@ CATALOG = {
             "Long range": {"MIM-104 Patriot": ("patriot", "MIM-104_Patriot")},
         },
     },
+    "Naval": {
+        "All, side by side": ("fleet_lineup", "Queen_Elizabeth-class_aircraft_carrier", "Arleigh_Burke-class_destroyer",
+                              "Type_45_destroyer", "Visby-class_corvette", "Type_212_submarine"),
+        "Carriers": {"Queen Elizabeth class": ("queen_elizabeth", "Queen_Elizabeth-class_aircraft_carrier")},
+        "Destroyers": {
+            "Arleigh Burke class": ("burke", "Arleigh_Burke-class_destroyer"),
+            "Type 45": ("type45", "Type_45_destroyer"),
+        },
+        "Corvettes": {"Visby class": ("visby", "Visby-class_corvette")},
+        "Submarines": {"Type 212A": ("type212", "Type_212_submarine")},
+    },
     "Missiles": {
         "Cruise": {
             "All, side by side": ("missile_lineup", "Tomahawk_missile", "Storm_Shadow", "AGM-158_JASSM",

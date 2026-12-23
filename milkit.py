@@ -14,6 +14,12 @@ MAT = dict(
     figure='mat("scale_figure",color=(0.85,0.42,0.12),roughness=0.7)',
     figure_dark='mat("scale_figure_dark",color=(0.2,0.2,0.22),roughness=0.8)',
     skin='mat("skin",color=(0.72,0.52,0.4),roughness=0.6)',
+    haze='mat("haze_grey",color=(0.52,0.55,0.58),roughness=0.65)',
+    haze2='mat("haze_grey_dark",color=(0.40,0.43,0.46),roughness=0.7)',
+    deck='mat("deck",color=(0.18,0.19,0.2),roughness=0.95)',
+    hullred='mat("antifouling",color=(0.45,0.09,0.07),roughness=0.8)',
+    white='mat("white",color=(0.82,0.83,0.8),roughness=0.6)',
+    subblack='mat("sub_black",color=(0.1,0.11,0.13),roughness=0.55)',
     red='mat("tail_light",color=(0.6,0.05,0.03),emissive=(0.25,0,0))',
 )
 
@@ -23,9 +29,12 @@ def t(*v):
 class Model:
     def __init__(self, prefix="_p"):
         self.lines, self.groups, self.prefix = [], {}, prefix
+        self.offset = 0      # added to y of every part, for line-ups
 
     def part(self, g, m, expr):
         n = f"{self.prefix}{len(self.lines)}"
+        if self.offset:
+            expr += f" | move(0,{self.offset:.3f},0)"
         self.lines.append(f"{n} = {expr} | {MAT[m]}")
         self.groups.setdefault(g, []).append(n)
 
