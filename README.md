@@ -11,6 +11,7 @@ Military models, generated from Python with [Sculta](https://github.com/wrong-ne
 | `gen_himars.py` | HIMARS-style rocket launcher |
 | `gen_m777.py` | M777-style towed howitzer |
 | `gen_airdefence.py` | Stinger, Gepard, NASAMS, IRIS-T SLM and Patriot-style air defence |
+| `gen_apc.py` | M113, Stryker, Boxer and Patria 6x6-style personnel carriers |
 | `gen_naval.py` | Queen Elizabeth carrier, Arleigh Burke and Type 45 destroyers, Visby corvette and Type 212A submarine, plus a lineup |
 | `gen_missiles.py` | Tomahawk, Storm Shadow, JASSM, Taurus and NSM-style cruise missiles, plus a lineup |
 

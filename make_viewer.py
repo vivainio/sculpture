@@ -11,6 +11,12 @@ CATALOG = {
     "Land": {
         "Armour": {
             "Leopard 2A6": ("leopard2", "Leopard_2"),
+            "Personnel carriers": {
+                "M113": ("m113", "M113_armored_personnel_carrier"),
+                "Stryker": ("stryker", "Stryker"),
+                "Boxer": ("boxer", "Boxer_(armoured_fighting_vehicle)"),
+                "Patria 6x6": ("patria_6x6", "Patria_6×6"),
+            },
         },
         "Artillery": {
             "Self-propelled": {"PzH 2000": ("howitzer", "Panzerhaubitze_2000")},
