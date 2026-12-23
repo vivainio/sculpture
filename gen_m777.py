@@ -1,6 +1,6 @@
 """M777-style 155 mm towed howitzer, emplaced."""
 import math
-from milkit import Model, Frame, truck_wheel
+from milkit import Model, human, Frame, truck_wheel
 
 m = Model()
 # saddle and cradle
@@ -72,4 +72,5 @@ for i in range(6):
 m.box("ammo","black",(1.6,0.5,0.08),(-1.8,-2.4,0.04))
 for j in range(4): m.cyl("charges","green",0.09,0.8,(-1.9,2.2+j*0.2,0.1),"x",20)
 for j in range(3): m.cyl("charges","green",0.09,0.8,(-1.9,2.3+j*0.2,0.26),"x",20)
+human(m, 1.6, -2.6)
 m.build("m777")

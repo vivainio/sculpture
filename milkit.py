@@ -11,6 +11,9 @@ MAT = dict(
     chrome='mat("chrome",color=(0.72,0.74,0.76),metallic=1,roughness=0.25)',
     glass='mat("glass",color=(0.14,0.38,0.52),metallic=0.4,roughness=0.08)',
     lamp='mat("lamp",color=(0.95,0.9,0.7),emissive=(0.6,0.55,0.35))',
+    figure='mat("scale_figure",color=(0.85,0.42,0.12),roughness=0.7)',
+    figure_dark='mat("scale_figure_dark",color=(0.2,0.2,0.22),roughness=0.8)',
+    skin='mat("skin",color=(0.72,0.52,0.4),roughness=0.6)',
     red='mat("tail_light",color=(0.6,0.05,0.03),emissive=(0.25,0,0))',
 )
 
@@ -18,11 +21,11 @@ def t(*v):
     return "(" + ",".join(f"{a:.3f}" for a in v) + ")"
 
 class Model:
-    def __init__(self):
-        self.lines, self.groups = [], {}
+    def __init__(self, prefix="_p"):
+        self.lines, self.groups, self.prefix = [], {}, prefix
 
     def part(self, g, m, expr):
-        n = f"_p{len(self.lines)}"
+        n = f"{self.prefix}{len(self.lines)}"
         self.lines.append(f"{n} = {expr} | {MAT[m]}")
         self.groups.setdefault(g, []).append(n)
 
@@ -63,6 +66,29 @@ class Model:
             if r.returncode:
                 print(log[-2000:])
                 raise SystemExit(f"{name}: sculta {cmd[0]} failed")
+
+def human(m, x, y, heading=-90):
+    """A 1.80 m standing figure for scale, feet on the ground, facing `heading` degrees."""
+    h = math.radians(heading)
+    def p(fwd, left, z):
+        return (x + fwd*math.cos(h) - left*math.sin(h), y + fwd*math.sin(h) + left*math.cos(h), z)
+    def ring(z, depth, width, fwd=0, left=0, n=16):
+        return (z, [p(fwd + depth*math.cos(a), left + width*math.sin(a), 0)[:2]
+                    for a in (2*math.pi*i/n for i in range(n))])
+    def limb(mat, stations):  # (z, radius, fwd, left)
+        m.loft("scale_figure", mat, [ring(z, r, r, f, l) for z, r, f, l in stations])
+    for s in (1, -1):
+        m.box("scale_figure", "figure_dark", (0.29, 0.12, 0.11), p(0.045, s*0.11, 0.055), (0, 0, heading), 0.03)
+        limb("figure", [(0.09, 0.052, 0, s*0.11), (0.38, 0.068, 0, s*0.108), (0.52, 0.058, 0.01, s*0.105),
+                        (0.75, 0.085, 0, s*0.1), (0.96, 0.092, 0, s*0.09)])
+        limb("figure", [(0.87, 0.036, 0.02, s*0.29), (1.14, 0.046, 0, s*0.27), (1.45, 0.062, 0, s*0.23)])
+        limb("skin", [(0.75, 0.028, 0.025, s*0.295), (0.81, 0.043, 0.025, s*0.295), (0.87, 0.03, 0.02, s*0.29)])
+    m.loft("scale_figure", "figure", [ring(0.92, 0.11, 0.17), ring(1.06, 0.095, 0.15), ring(1.34, 0.13, 0.2),
+                                       ring(1.46, 0.105, 0.22), ring(1.53, 0.055, 0.09)])
+    m.loft("scale_figure", "figure_dark", [ring(0.97, 0.115, 0.172), ring(1.04, 0.106, 0.162)])
+    m.loft("scale_figure", "skin", [ring(1.51, 0.05, 0.05), ring(1.57, 0.048, 0.048), ring(1.59, 0.075, 0.068, 0.012),
+                                     ring(1.66, 0.098, 0.084, 0.008), ring(1.73, 0.092, 0.08), ring(1.76, 0.05, 0.045)])
+    m.loft("scale_figure", "figure_dark", [ring(1.69, 0.128, 0.115), ring(1.75, 0.112, 0.102), ring(1.8, 0.05, 0.045)])
 
 class Frame:
     """Parts of an elevating/traversing assembly, given in coordinates local to its pivot."""

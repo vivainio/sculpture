@@ -10,6 +10,9 @@ Ground military vehicle models, generated from Python with [Sculta](https://gith
 | `gen_howitzer.py` | PzH 2000-style self-propelled howitzer |
 | `gen_himars.py` | HIMARS-style rocket launcher |
 | `gen_m777.py` | M777-style towed howitzer |
+| `gen_missiles.py` | Tomahawk, Storm Shadow, JASSM, Taurus and NSM-style cruise missiles, plus a lineup |
+
+Every scene includes a 1.80 m figure (`human()` in `milkit.py`) for scale.
 
 These are visual models with estimated proportions, not accurate to scale.
 

@@ -189,6 +189,9 @@ box("optics","glass",(0.02,0.13,0.1),(0.5,-0.65,2.78))
 cyl("sights","steel",0.025,0.5,(-1.75,0,2.74))
 box("sights","steel",(0.14,0.14,0.08),(-1.75,0,3.02),bev=0.02)
 
+from milkit import Model, human
+scale=Model("_h"); human(scale,1.4,-3.1); L+=scale.lines; groups.update(scale.groups)
+
 for g,names in groups.items():
     w(f"{g} = union([{','.join(names)}])")
 open("tank.sculta","w").write('units("m")\n'+"\n".join(L)+"\n")

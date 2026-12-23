@@ -1,6 +1,6 @@
 """M142 HIMARS-style wheeled rocket artillery."""
 import math
-from milkit import Model, Frame, truck_wheel, t
+from milkit import Model, human, Frame, truck_wheel, t
 
 m = Model()
 # chassis
@@ -85,4 +85,5 @@ for i,y in enumerate((-0.62,0,0.62)):
         L.barrel("rockets","black",0.17,-0.41,-0.37,y=y,z=z)
 for x in (-0.3,3.8):
     for y in (-0.93,-0.31,0.31,0.93): L.box("pod","steel",(0.09,0.07,1.05),(x,y,0.56))
+human(m, 2.4, -2.4)
 m.build("himars")

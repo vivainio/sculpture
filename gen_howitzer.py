@@ -1,6 +1,6 @@
 """PzH 2000-style 155 mm self-propelled howitzer."""
 import math
-from milkit import Model, Frame, track_run
+from milkit import Model, human, Frame, track_run
 
 m = Model()
 # hull: engine at the front, fighting compartment at the rear
@@ -77,4 +77,5 @@ for x in (8.14,8.38): g.barrel("muzzle","steel",0.26,x-0.07,x+0.07)
 for y in (-0.19,0.19): g.box("muzzle","steel",(0.45,0.06,0.16),(8.22,y,0))
 g.barrel("muzzle","black",0.09,8.4,8.47)
 for y in (-0.22,0.22): g.barrel("recoil","chrome",0.065,0.6,1.3,y=y,z=0.2)
+human(m, 2.0, -3.0)
 m.build("howitzer")
