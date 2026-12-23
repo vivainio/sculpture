@@ -4,3 +4,4 @@
 *.png
 view.html
 __pycache__/
+site/

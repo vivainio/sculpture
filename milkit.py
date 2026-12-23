@@ -56,10 +56,13 @@ class Model:
         print(f"{name}: {len(self.lines)} parts")
         for cmd in (["eval", "--scene", "--out", f"{name}.glb", "--render", f"{name}.png"],
                     ["render", "--scene", "--view", "iso", "--size", "1600", "--out", f"{name}_iso.png"]):
-            r = subprocess.run(["npx", "-y", "sculta-3d", *cmd, f"{name}.sculta"], capture_output=True, text=True)
+            r = subprocess.run(["npx", "-y", "sculta-3d@0.4.7", *cmd, f"{name}.sculta"], capture_output=True, text=True)
             log = r.stdout + r.stderr
             bad = [l for l in log.splitlines() if l.startswith("ERR") or "WT=" in l and "WT=ok" not in l]
             print(cmd[0], r.returncode, "\n".join(bad[:8]))
+            if r.returncode:
+                print(log[-2000:])
+                raise SystemExit(f"{name}: sculta {cmd[0]} failed")
 
 class Frame:
     """Parts of an elevating/traversing assembly, given in coordinates local to its pivot."""
