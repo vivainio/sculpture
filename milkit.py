@@ -67,7 +67,7 @@ class Model:
                 print(log[-2000:])
                 raise SystemExit(f"{name}: sculta {cmd[0]} failed")
 
-def human(m, x, y, heading=-90):
+def human(m, x, y, heading=-90, clothing="figure", arms=True):
     """A 1.80 m standing figure for scale, feet on the ground, facing `heading` degrees."""
     h = math.radians(heading)
     def p(fwd, left, z):
@@ -79,11 +79,12 @@ def human(m, x, y, heading=-90):
         m.loft("scale_figure", mat, [ring(z, r, r, f, l) for z, r, f, l in stations])
     for s in (1, -1):
         m.box("scale_figure", "figure_dark", (0.29, 0.12, 0.11), p(0.045, s*0.11, 0.055), (0, 0, heading), 0.03)
-        limb("figure", [(0.09, 0.052, 0, s*0.11), (0.38, 0.068, 0, s*0.108), (0.52, 0.058, 0.01, s*0.105),
+        limb(clothing, [(0.09, 0.052, 0, s*0.11), (0.38, 0.068, 0, s*0.108), (0.52, 0.058, 0.01, s*0.105),
                         (0.75, 0.085, 0, s*0.1), (0.96, 0.092, 0, s*0.09)])
-        limb("figure", [(0.87, 0.036, 0.02, s*0.29), (1.14, 0.046, 0, s*0.27), (1.45, 0.062, 0, s*0.23)])
+        if not arms: continue
+        limb(clothing, [(0.87, 0.036, 0.02, s*0.29), (1.14, 0.046, 0, s*0.27), (1.45, 0.062, 0, s*0.23)])
         limb("skin", [(0.75, 0.028, 0.025, s*0.295), (0.81, 0.043, 0.025, s*0.295), (0.87, 0.03, 0.02, s*0.29)])
-    m.loft("scale_figure", "figure", [ring(0.92, 0.11, 0.17), ring(1.06, 0.095, 0.15), ring(1.34, 0.13, 0.2),
+    m.loft("scale_figure", clothing, [ring(0.92, 0.11, 0.17), ring(1.06, 0.095, 0.15), ring(1.34, 0.13, 0.2),
                                        ring(1.46, 0.105, 0.22), ring(1.53, 0.055, 0.09)])
     m.loft("scale_figure", "figure_dark", [ring(0.97, 0.115, 0.172), ring(1.04, 0.106, 0.162)])
     m.loft("scale_figure", "skin", [ring(1.51, 0.05, 0.05), ring(1.57, 0.048, 0.048), ring(1.59, 0.075, 0.068, 0.012),

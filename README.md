@@ -6,15 +6,18 @@ Ground military vehicle models, generated from Python with [Sculta](https://gith
 
 | Script | Model |
 |---|---|
-| `gen_tank.py` | main battle tank (generic) |
+| `gen_leopard2.py` | Leopard 2A6-style main battle tank |
 | `gen_howitzer.py` | PzH 2000-style self-propelled howitzer |
 | `gen_himars.py` | HIMARS-style rocket launcher |
 | `gen_m777.py` | M777-style towed howitzer |
+| `gen_airdefence.py` | Stinger, Gepard, NASAMS, IRIS-T SLM and Patriot-style air defence |
 | `gen_missiles.py` | Tomahawk, Storm Shadow, JASSM, Taurus and NSM-style cruise missiles, plus a lineup |
 
 Every scene includes a 1.80 m figure (`human()` in `milkit.py`) for scale.
 
 These are visual models with estimated proportions, not accurate to scale.
+
+The viewer's menu tree is `CATALOG` in `make_viewer.py`.
 
 ## Build
 
