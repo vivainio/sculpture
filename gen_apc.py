@@ -1,6 +1,6 @@
 """NATO armoured personnel carriers: outward appearance only. +y is each vehicle's left."""
 import math
-from milkit import Model, Frame, human, track_run, truck_wheel
+from milkit import window, Model, Frame, human, track_run, truck_wheel
 
 def periscopes(m, cx, cy, z, r=0.36, n=7, g="hatches"):
     m.cyl(g,"green2",r,0.14,(cx,cy,z+0.07),segs=32)
@@ -70,6 +70,10 @@ def m113():
     m.box("hatches","green",(1.5,1.3,0.08),(-1.3,0,2.08),bev=0.03)
     smoke(m,1.55,1.3,2.1)
     ramp(m,-2.5,1.7,0.6,1.95)
+    for s in (1,-1):
+        for x in (-1.6,-0.5,0.6): window(m,x,s*1.41,1.68,s*90,0.42,0.2)
+    for y,yaw in ((0.75,0),(0.45,45),(1.05,-45)):
+        window(m,1.35+0.34*math.cos(math.radians(yaw)),0.75+0.34*math.sin(math.radians(yaw)),2.18,yaw,0.18,0.11)
     human(m,1.0,-2.4); m.build("m113")
 
 def wheeled_hull(m, profile_low, profile_top, wl, wt):
@@ -115,6 +119,9 @@ def stryker():
     for y in (-0.6,0.6): m.box("hatches","green2",(1.3,0.8,0.08),(-2.0,y,2.33),bev=0.03)
     smoke(m,1.25,1.25,2.45)
     ramp(m,-3.5,1.8,0.95,2.2)
+    for s in (1,-1):
+        for x in (-2.38,-1.14,0.1,1.34): window(m,x,s*1.44,2.0,s*90,0.3,0.16)
+    for y in (-0.55,0.15,0.7): window(m,2.05,y,2.14,0,0.34,0.14)
     human(m,1.2,-2.6); m.build("stryker")
 
 def boxer():
@@ -143,6 +150,10 @@ def boxer():
     for y in (-0.6,0.6): m.box("hatches","green2",(1.3,0.8,0.08),(-2.2,y,2.88),bev=0.03)
     smoke(m,0.6,1.35,3.0)
     ramp(m,-3.8,2.0,0.95,2.65)
+    for s in (1,-1):
+        for x in (-2.3,-1.4,-0.5,0.4): window(m,x,s*1.53,2.5,s*90,0.36,0.18)
+    for y in (-0.8,0.1,0.8): window(m,0.95,y,2.55,0,0.4,0.18)
+    for y in (0.45,0.7,0.95): window(m,2.05,y,2.24,0,0.18,0.1)
     human(m,1.5,-2.8); m.build("boxer")
 
 def patria():
@@ -171,6 +182,8 @@ def patria():
     for y in (-0.6,0.6): m.box("hatches","green2",(1.5,0.8,0.08),(-2.1,y,2.48),bev=0.03)
     smoke(m,1.3,1.25,2.6,3)
     ramp(m,-3.6,1.9,0.95,2.3)
+    for s in (1,-1):
+        for x in (-2.6,-1.55,-0.5,0.55): window(m,x,s*1.43,2.05,s*90,0.38,0.2)
     human(m,1.0,-2.6); m.build("patria_6x6")
 
 for fn in (m113,stryker,boxer,patria): fn()

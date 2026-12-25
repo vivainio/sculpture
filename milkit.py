@@ -1,5 +1,6 @@
 """Shared helpers: emit Sculta-Pipe scripts and build them. Z-up, X forward, metres."""
 import math, subprocess
+from glbtool import merge
 
 MAT = dict(
     green='mat("nato_green",color=(0.37,0.43,0.27),roughness=0.75)',
@@ -9,7 +10,7 @@ MAT = dict(
     track='mat("track_steel",color=(0.22,0.19,0.16),metallic=0.6,roughness=0.65)',
     steel='mat("gunmetal",color=(0.25,0.27,0.29),metallic=0.8,roughness=0.4)',
     chrome='mat("chrome",color=(0.72,0.74,0.76),metallic=1,roughness=0.25)',
-    glass='mat("glass",color=(0.14,0.38,0.52),metallic=0.4,roughness=0.08)',
+    glass='mat("glass",color=(0.35,0.72,0.9),metallic=0.3,roughness=0.08,emissive=(0.04,0.14,0.2))',
     lamp='mat("lamp",color=(0.95,0.9,0.7),emissive=(0.6,0.55,0.35))',
     figure='mat("scale_figure",color=(0.85,0.42,0.12),roughness=0.7)',
     figure_dark='mat("scale_figure_dark",color=(0.2,0.2,0.22),roughness=0.8)',
@@ -20,6 +21,8 @@ MAT = dict(
     hullred='mat("antifouling",color=(0.45,0.09,0.07),roughness=0.8)',
     white='mat("white",color=(0.82,0.83,0.8),roughness=0.6)',
     subblack='mat("sub_black",color=(0.1,0.11,0.13),roughness=0.55)',
+    safety='mat("safety_yellow",color=(0.9,0.68,0.08),roughness=0.6)',
+    haze_light='mat("haze_grey_light",color=(0.66,0.69,0.72),roughness=0.6)',
     red='mat("tail_light",color=(0.6,0.05,0.03),emissive=(0.25,0,0))',
 )
 
@@ -59,9 +62,13 @@ class Model:
         pts = ",".join(t(x, z) for x, z in profile)
         self.part(g, m, f"extrude2d([{pts}],{-width/2:.3f},{width/2:.3f}) | rot(90,0,0) | move{t(0, y, 0)}")
 
-    def build(self, name):
+    def build(self, name, flat=False):
+        """flat=True skips the boolean unions (slow and fragile for thousands of overlapping
+        details) and merges the meshes by material afterwards."""
         out = ['units("m")'] + self.lines
-        for g, n in self.groups.items():  # union() takes at most 512 meshes
+        if flat:  # names starting with "_" are left out of the export
+            out = ['units("m")'] + [l.lstrip("_") for l in self.lines]
+        for g, n in ({} if flat else self.groups).items():  # union() takes at most 512 meshes
             for i in range(0, len(n), 500):
                 out.append(f"{g}{i//500 or ''} = union([{','.join(n[i:i+500])}])")
         open(f"{name}.sculta", "w").write("\n".join(out) + "\n")
@@ -75,6 +82,8 @@ class Model:
             if r.returncode:
                 print(log[-2000:])
                 raise SystemExit(f"{name}: sculta {cmd[0]} failed")
+        if flat:
+            merge([(f"{name}.glb", (0, 0, 0))], f"{name}.glb")
 
 def human(m, x, y, heading=-90, clothing="figure", arms=True):
     """A 1.80 m standing figure for scale, feet on the ground, facing `heading` degrees."""
@@ -99,6 +108,14 @@ def human(m, x, y, heading=-90, clothing="figure", arms=True):
     m.loft("scale_figure", "skin", [ring(1.51, 0.05, 0.05), ring(1.57, 0.048, 0.048), ring(1.59, 0.075, 0.068, 0.012),
                                      ring(1.66, 0.098, 0.084, 0.008), ring(1.73, 0.092, 0.08), ring(1.76, 0.05, 0.045)])
     m.loft("scale_figure", "figure_dark", [ring(1.69, 0.128, 0.115), ring(1.75, 0.112, 0.102), ring(1.8, 0.05, 0.045)])
+
+def window(m, x, y, z, yaw=0, w=0.36, h=0.18):
+    """Armoured window or vision block facing `yaw` degrees, mounted on a wall at (x, y, z)."""
+    a = math.radians(yaw)
+    fx, fy = math.cos(a), math.sin(a)
+    m.box("windows", "black", (0.07, w+0.1, h+0.1), (x+fx*0.02, y+fy*0.02, z), (0, 0, yaw), 0.02)
+    m.box("windows", "glass", (0.04, w, h), (x+fx*0.065, y+fy*0.065, z), (0, 0, yaw))
+    m.box("windows", "green2", (0.14, w+0.14, 0.04), (x+fx*0.05, y+fy*0.05, z+h/2+0.08), (0, 0, yaw))
 
 class Frame:
     """Parts of an elevating/traversing assembly, given in coordinates local to its pivot."""

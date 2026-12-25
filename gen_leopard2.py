@@ -1,6 +1,6 @@
 """Leopard 2A6-style main battle tank. +y is the vehicle's left."""
 import math
-from milkit import Model, Frame, human, track_run, t
+from milkit import window, Model, Frame, human, track_run, t
 
 m = Model()
 # hull: shallow glacis, upright rear plate
@@ -116,5 +116,6 @@ mg.box("mg","green2",(0.2,0.13,0.17),(-0.02,0.13,-0.05),bev=0.02)
 # crosswind sensor on the bustle
 m.cyl("sensors","steel",0.025,0.45,(-1.85,0,2.73))
 m.cyl("sensors","black",0.055,0.12,(-1.85,0,3.0))
+for dy in (-0.22,0,0.22): window(m,2.52,-0.62+dy,1.64,0,0.15,0.1)
 human(m, 2.0, -3.1)
 m.build("leopard2")

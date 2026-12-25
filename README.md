@@ -19,6 +19,8 @@ Every scene includes a 1.80 m figure (`human()` in `milkit.py`) for scale.
 
 These are visual models with estimated proportions, not accurate to scale.
 
+`glbtool.py` merges meshes by material; the ships use it instead of boolean unions.
+
 The viewer's menu tree is `CATALOG` in `make_viewer.py`.
 
 ## Build

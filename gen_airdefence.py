@@ -1,6 +1,6 @@
 """Air defence systems: outward appearance only. +y is each vehicle's left."""
 import math
-from milkit import Model, Frame, human, track_run, truck_wheel
+from milkit import window, Model, Frame, human, track_run, truck_wheel
 
 def truck(m, front, y, axles, rear):
     """Forward-control military truck. front: bumper x; axles: wheel x positions; rear: frame end x."""
@@ -75,6 +75,9 @@ def gepard():
     m.box("search_radar","green",(0.22,2.0,0.55),(-1.6,0,3.95),bev=0.1)
     for i in range(13): m.box("search_radar","black",(0.03,0.04,0.48),(-1.48,-0.84+i*0.14,3.95))
     for z in (3.75,4.15): m.tube("search_radar","steel",[(-1.45,-0.95,z),(-1.45,0.95,z)],0.02)
+    for y in (0.35,0.6,0.85): window(m,2.3,y,1.6,0,0.18,0.1)
+    for s in (1,-1):
+        window(m,0.2,s*1.06,2.3,s*90,0.3,0.18); window(m,1.38,s*0.75,2.3,0,0.3,0.16)
     human(m,2.0,-2.8); m.build("gepard")
 
 def stinger():

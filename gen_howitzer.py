@@ -1,6 +1,6 @@
 """PzH 2000-style 155 mm self-propelled howitzer."""
 import math
-from milkit import Model, human, Frame, track_run
+from milkit import window, Model, human, Frame, track_run
 
 m = Model()
 # hull: engine at the front, fighting compartment at the rear
@@ -64,6 +64,10 @@ mg.box("mg","steel",(0.5,0.13,0.15),(0,0,0),bev=0.02); mg.barrel("mg","steel",0.
 mg.box("mg","green2",(0.2,0.16,0.2),(-0.02,0.16,-0.04),bev=0.02)
 # gunner sight
 m.box("sights","green2",(0.4,0.45,0.35),(0.15,-0.8,3.4),bev=0.05); m.box("glass","glass",(0.02,0.3,0.18),(0.36,-0.8,3.42))
+for s in (1,-1):
+    for x in (-2.5,-0.8,0.2): window(m,x,s*1.72,2.75,s*90,0.34,0.17)
+    window(m,0.9,s*1.15,2.75,0,0.42,0.2)
+for dy in (-0.25,0.25): window(m,2.12,0.8+dy,1.78,0,0.2,0.1)
 # 155 mm L52 gun, elevated
 g = Frame(m,(0.7,0,2.5),14)
 g.box("mantlet","green2",(1.0,1.15,0.85),(0.3,0,0),bev=0.15)
